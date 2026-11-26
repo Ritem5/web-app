@@ -1,0 +1,25 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Environment and secrets
+.env
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Uploaded files
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Tests and coverage
+.pytest_cache/
+htmlcov/
+.coverage
