@@ -1,18 +1,33 @@
-from logging import debug
+from flask import Flask, render_template
 
-from flask import Flask
-from flask.templating import render_template
+from config import DevConfig, ProdConfig, TestConfig
+
+# Настройки приложения
+config_by_name = {
+    "development": DevConfig,
+    "production": ProdConfig,
+    "testing": TestConfig,
+}
+
+
+# Фабрика приложения
+def create_app(config_name="development"):
+    app = Flask(__name__)
+
+    # Загружаем настройки
+    app.config.from_object(config_by_name[config_name])
+
+    # Главная страница
+    @app.route("/")
+    def index():
+        return render_template("index.html")
+
+    return app
+
 
 # Создаём приложение
-app = Flask(__name__)
+app = create_app("development")
 
 
-# Главная страница
-@app.route("/")
-def index():
-    return render_template("index.html")
-
-
-# Запуск приложения
 if __name__ == "__main__":
-    app.run(debug=False)
+    app.run(debug=app.config["DEBUG"])
