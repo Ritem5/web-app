@@ -1,0 +1,42 @@
+
+/* Основные настройки страницы */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #10101a;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+/* Шапка сайта */
+header {
+    background-color: #19192b;
+    padding: 30px 60px;
+    border-bottom: 2px solid #783cff;
+}
+
+header h1 {
+    color: #a77bff;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+/* Основное содержимое */
+main {
+    padding: 50px 60px;
+}
+
+main h2 {
+    color: #a77bff;
+    margin-bottom: 15px;
+}
+
+main p {
+    color: #ccccd8;
+    font-size: 17px;
+}
