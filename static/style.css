@@ -40,3 +40,59 @@ main p {
     color: #ccccd8;
     font-size: 17px;
 }
+
+/* Верхняя панель сайта */
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.header-top h1 {
+    margin-bottom: 0;
+}
+
+/* Навигация */
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #ccccd8;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: #a77bff;
+}
+
+/* Кнопки авторизации */
+.auth-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.auth-buttons a {
+    padding: 9px 18px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login-button {
+    color: #ffffff;
+    border: 1px solid #783cff;
+}
+
+.register-button {
+    color: #ffffff;
+    background-color: #783cff;
+}
+
+.auth-buttons a:hover {
+    opacity: 0.8;
+}
