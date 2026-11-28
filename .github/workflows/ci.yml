@@ -36,3 +36,6 @@ jobs:
         
       - name: Check HTML and Jinja templates
         run: djlint templates/ --lint --profile=jinja
+        
+      - name: Run tests
+        run: pytest --cov=app --cov-report=term-missing
