@@ -41,3 +41,19 @@ def test_development_config():
     app = create_app("development")
 
     assert app.config["DEBUG"] is True
+
+def test_home_page_contains_title(client):
+    response = client.get("/")
+    assert "Турниры киберспорта".encode("utf-8") in response.data
+
+
+def test_home_page_contains_navigation(client):
+    response = client.get("/")
+    assert "Турниры".encode("utf-8") in response.data
+    assert "Команды".encode("utf-8") in response.data
+
+
+def test_home_page_contains_auth_buttons(client):
+    response = client.get("/")
+    assert "Войти".encode("utf-8") in response.data
+    assert "Регистрация".encode("utf-8") in response.data
