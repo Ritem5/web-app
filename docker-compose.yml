@@ -1,0 +1,44 @@
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-rootpassword}
+      MYSQL_DATABASE: ${DB_NAME:-tournament_db}
+      MYSQL_USER: ${DB_USER:-tournament_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-tournament_pass}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./sql/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD:-rootpassword}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      FLASK_ENV: ${FLASK_ENV:-production}
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY:-change-me-in-production-64-hex}
+      DB_HOST: db
+      DB_USER: ${DB_USER:-tournament_user}
+      DB_PASSWORD: ${DB_PASSWORD:-tournament_pass}
+      DB_NAME: ${DB_NAME:-tournament_db}
+    ports:
+      - "5000:5000"
+    volumes:
+      - uploads_data:/app/static/uploads
+
+volumes:
+  mysql_data:
+  uploads_data:
