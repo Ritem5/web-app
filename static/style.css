@@ -1,98 +1,469 @@
+:root {
+    --bg: #f6f5fb;
+    --surface: #ffffff;
+    --text: #181824;
+    --text-muted: #4b4b63;
+    --primary: #6428eb;
+    --primary-hover: #521bd1;
+    --accent: #5620d4;
+    --border: #dcd8ee;
+    --danger: #b23a2f;
+    --success: #1f7a4c;
+}
 
-/* Основные настройки страницы */
+[data-theme="dark"] {
+    --bg: #10101a;
+    --surface: #19192b;
+    --text: #ffffff;
+    --text-muted: #ccccd8;
+    --primary: #783cff;
+    --primary-hover: #8d59ff;
+    --accent: #a77bff;
+    --border: #2e2e4a;
+    --danger: #e07a70;
+    --success: #52c48a;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    font-size: 16px;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: #10101a;
-    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
     line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-/* Шапка сайта */
-header {
-    background-color: #19192b;
-    padding: 30px 60px;
-    border-bottom: 2px solid #783cff;
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
 }
 
-header h1 {
-    color: #a77bff;
-    font-size: 32px;
-    margin-bottom: 10px;
+.container {
+    width: 100%;
+    padding-inline: 16px;
+    margin-inline: auto;
 }
 
-/* Основное содержимое */
-main {
-    padding: 50px 60px;
+/* Шапка */
+.site-header {
+    background-color: var(--surface);
+    padding-block: 16px;
+    border-bottom: 2px solid var(--primary);
 }
 
-main h2 {
-    color: #a77bff;
-    margin-bottom: 15px;
-}
-
-main p {
-    color: #ccccd8;
-    font-size: 17px;
-}
-
-/* Верхняя панель сайта */
 .header-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 25px;
+    gap: 12px;
     flex-wrap: wrap;
 }
 
-.header-top h1 {
-    margin-bottom: 0;
-}
-
-/* Навигация */
-nav {
-    display: flex;
-    gap: 25px;
-}
-
-nav a {
-    color: #ccccd8;
+.brand {
     text-decoration: none;
+}
+
+.brand h1 {
+    color: var(--accent);
+    font-size: 1.35rem;
+    line-height: 1.2;
+}
+
+.header-subtitle {
+    margin-top: 8px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.theme-toggle,
+.burger-btn {
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid var(--border);
+    background-color: var(--bg);
+    color: var(--text);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-icon--sun { display: none; }
+[data-theme="dark"] .theme-icon--sun { display: inline; }
+[data-theme="dark"] .theme-icon--moon { display: none; }
+
+.nav-wrapper {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.nav-wrapper.is-open {
+    display: flex;
+}
+
+.main-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.main-nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
     transition: color 0.2s;
 }
 
-nav a:hover {
-    color: #a77bff;
+.main-nav a:hover {
+    color: var(--accent);
 }
 
-/* Кнопки авторизации */
 .auth-buttons {
     display: flex;
+    flex-wrap: wrap;
     gap: 12px;
 }
 
-.auth-buttons a {
-    padding: 9px 18px;
+.login-button,
+.register-button {
+    min-height: 44px;
+    padding: 10px 18px;
     border-radius: 7px;
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .login-button {
-    color: #ffffff;
-    border: 1px solid #783cff;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--primary);
 }
 
 .register-button {
     color: #ffffff;
-    background-color: #783cff;
+    background-color: var(--primary);
+    border: 1px solid var(--primary);
 }
 
-.auth-buttons a:hover {
-    opacity: 0.8;
+.register-button:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Основной контент */
+.main-content {
+    flex: 1;
+    padding-block: 32px;
+}
+
+.main-content h2 {
+    color: var(--accent);
+    margin-bottom: 12px;
+}
+
+.hero-section {
+    margin-bottom: 32px;
+}
+
+.hero-section p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
+
+/* Фильтры и поиск */
+.filters-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.filter-group label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.filter-group input,
+.filter-group select {
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background-color: var(--bg);
+    color: var(--text);
+    font-size: 1rem;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+/* Карточки турниров (FR-001: 2 колонки на мобильном, 3 на десктопе) */
+.tournaments-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.tournament-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.15s, border-color 0.2s;
+}
+
+.tournament-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+}
+
+.tournament-card__link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+}
+
+.tournament-card__banner {
+    position: relative;
+    height: 130px;
+    background: linear-gradient(135deg, #251b4d, #48239e);
+}
+
+.tournament-card__banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tournament-card__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 12px;
+    text-align: center;
+}
+
+.badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
+.badge--in_progress {
+    background-color: var(--success);
+}
+
+.tournament-card__body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.tournament-card__game {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+}
+
+.tournament-card__title {
+    font-size: 1.1rem;
+    color: var(--text);
+}
+
+.tournament-card__desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    flex: 1;
+}
+
+.tournament-card__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+}
+
+.tournament-card__btn {
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    border-radius: 7px;
+    background-color: var(--primary);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Пагинация */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 28px;
+}
+
+.pagination a {
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+.pagination a.is-active {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+}
+
+.empty-state {
+    background-color: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.flash-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.flash {
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+}
+
+.site-footer {
+    background-color: var(--surface);
+    border-top: 1px solid var(--border);
+    padding-block: 20px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+@media (min-width: 768px) {
+    .container {
+        padding-inline: 32px;
+    }
+
+    .burger-btn {
+        display: none;
+    }
+
+    .nav-wrapper {
+        display: flex;
+        width: auto;
+        flex-direction: row;
+        align-items: center;
+        gap: 24px;
+        padding-top: 0;
+        border-top: none;
+    }
+
+    .main-nav {
+        flex-direction: row;
+        gap: 20px;
+    }
+
+    .brand h1 {
+        font-size: 1.75rem;
+    }
+
+    .filters-bar {
+        flex-direction: row;
+        align-items: flex-end;
+    }
+
+    .filter-group--search {
+        flex: 1;
+    }
+}
+
+@media (min-width: 1024px) {
+    .tournaments-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (min-width: 1280px) {
+    .container {
+        max-width: 1280px;
+        padding-inline: 24px;
+    }
 }
