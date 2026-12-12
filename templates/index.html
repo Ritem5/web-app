@@ -1,36 +1,115 @@
+{% extends "base.html" %}
 
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <title>Турниры киберспорта</title>
-</head>
-<body>
+{% block title %}Турниры киберспорта — Главная{% endblock %}
 
-    <header>
-        <div class="header-top">
-            <h1>Турниры киберспорта</h1>
+{% block content %}
+<section class="hero-section">
+    <h2>Наш сервис</h2>
+    <p>Здесь ты сможешь находить турниры, создавать команды и участвовать в соревнованиях.</p>
+</section>
 
-            <nav>
-                <a href="/">Главная</a>
-                <a href="#tournaments">Турниры</a>
-                <a href="#teams">Команды</a>
-            </nav>
+<section id="tournaments" class="tournaments-section">
+    <h2>Активные турниры</h2>
 
-            <div class="auth-buttons">
-                <a href="#login" class="login-button">Войти</a>
-                <a href="#register" class="register-button">Регистрация</a>
-            </div>
+    <form class="filters-bar" method="get" action="{{ url_for('main.index') }}">
+        <div class="filter-group filter-group--search">
+            <label for="filter-q">Поиск</label>
+            <input
+                type="search"
+                id="filter-q"
+                name="q"
+                value="{{ q }}"
+                placeholder="Название или описание..."
+            >
         </div>
 
-        <p>Добро пожаловать на платформу организации киберспортивных соревнований!</p>
-    </header>
+        <div class="filter-group">
+            <label for="filter-game">Игра</label>
+            <select id="filter-game" name="game">
+                <option value="0">Все игры</option>
+                {% for game in games %}
+                    <option value="{{ game.id }}" {% if game.id == game_id %}selected{% endif %}>
+                        {{ game.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
 
-    <main>
-        <h2>Наш сервис</h2>
-        <p>Здесь ты сможешь находить турниры, создавать команды и участвовать в соревнованиях.</p>
-    </main>
-</body>
-</html>
+        <div class="filter-group">
+            <label for="filter-sort">Сортировка</label>
+            <select id="filter-sort" name="sort">
+                <option value="new_desc" {% if sort == 'new_desc' %}selected{% endif %}>Сначала новые</option>
+                <option value="new_asc" {% if sort == 'new_asc' %}selected{% endif %}>Сначала старые</option>
+                <option value="title_asc" {% if sort == 'title_asc' %}selected{% endif %}>Название А → Я</option>
+                <option value="title_desc" {% if sort == 'title_desc' %}selected{% endif %}>Название Я → А</option>
+            </select>
+        </div>
+
+        <div class="filter-actions">
+            <button type="submit" class="register-button">Найти</button>
+            {% if q or game_id or sort != 'new_desc' %}
+                <a href="{{ url_for('main.index') }}" class="login-button">Сбросить</a>
+            {% endif %}
+        </div>
+    </form>
+
+    {% if tournaments %}
+        <div class="tournaments-grid">
+            {% for t in tournaments %}
+                <article class="tournament-card">
+                    <a href="{{ url_for('tournaments.detail', tournament_id=t.id) }}" class="tournament-card__link">
+                        <div class="tournament-card__banner">
+                            {% if t.banner %}
+                                <img src="{{ url_for('static', filename='uploads/' + t.banner) }}" alt="{{ t.title }}">
+                            {% else %}
+                                <div class="tournament-card__placeholder">{{ t.game_name }}</div>
+                            {% endif %}
+                            <span class="badge badge--{{ t.status }}">
+                                {% if t.status == 'published' %}Регистрация открыта
+                                {% elif t.status == 'in_progress' %}Идёт турнир
+                                {% else %}{{ t.status }}{% endif %}
+                            </span>
+                        </div>
+
+                        <div class="tournament-card__body">
+                            <span class="tournament-card__game">{{ t.game_name }}</span>
+                            <h3 class="tournament-card__title">{{ t.title }}</h3>
+                            <p class="tournament-card__desc">{{ t.description | truncate(110) }}</p>
+                            <div class="tournament-card__meta">
+                                <span>Старт: {{ t.start_date.strftime('%d.%m.%Y %H:%M') }}</span>
+                                <span>Мест: {{ t.max_participants }}</span>
+                            </div>
+                            <span class="tournament-card__btn">Подробнее</span>
+                        </div>
+                    </a>
+                </article>
+            {% endfor %}
+        </div>
+
+        {% if total_pages > 1 %}
+            <nav class="pagination" aria-label="Страницы турниров">
+                {% if page > 1 %}
+                    <a href="{{ url_for('main.index', q=q or None, game=game_id or None, sort=sort, page=page - 1) }}">«</a>
+                {% endif %}
+                {% for p in range(1, total_pages + 1) %}
+                    <a
+                        href="{{ url_for('main.index', q=q or None, game=game_id or None, sort=sort, page=p) }}"
+                        class="{% if p == page %}is-active{% endif %}"
+                    >{{ p }}</a>
+                {% endfor %}
+                {% if page < total_pages %}
+                    <a href="{{ url_for('main.index', q=q or None, game=game_id or None, sort=sort, page=page + 1) }}">»</a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    {% else %}
+        <div class="empty-state">
+            {% if q %}
+                <p>Ничего не найдено по запросу «{{ q }}».</p>
+            {% else %}
+                <p>Пока нет активных турниров.</p>
+            {% endif %}
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
