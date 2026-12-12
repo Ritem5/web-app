@@ -1,13 +1,16 @@
+from db import check_connection
 import logging
 import os
 
 from dotenv import load_dotenv
+
+load_dotenv()
+
 from flask import Flask, render_template
 
 from blueprints import all_blueprints
 from config import DevConfig, ProdConfig, TestConfig
 
-load_dotenv()
 
 config_by_name = {
     "development": DevConfig,

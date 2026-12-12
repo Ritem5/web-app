@@ -9,8 +9,8 @@ class Config:
     UPLOAD_FOLDER = os.path.join("static", "uploads")
     PER_PAGE = 6  # NFR-007: 6 турниров на страницу
 
-    DB_HOST = os.getenv("DB_HOST", "127.0.0.1")
-    DB_USER = os.getenv("DB_USER", "root")
+    DB_HOST = os.getenv("DB_HOST", "db")
+    DB_USER = os.getenv("DB_USER", "tournament_app")
     DB_PASSWORD = os.getenv("DB_PASSWORD", "")
     DB_NAME = os.getenv("DB_NAME", "tournament_db")
 
