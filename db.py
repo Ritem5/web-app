@@ -1,17 +1,27 @@
-import os
 import pymysql
-from dotenv import load_dotenv
-
-load_dotenv()
+from flask import current_app
 
 
-def get_connection() -> pymysql.connections.Connection:
+def get_connection():
+    """Create a connection to the application database."""
     return pymysql.connect(
-        host=os.getenv("DB_HOST", "127.0.0.1"),
-        user=os.getenv("DB_USER", "root"),
-        password=os.getenv("DB_PASSWORD", ""),
-        database=os.getenv("DB_NAME", "tournament_db"),
+        host=current_app.config["DB_HOST"],
+        user=current_app.config["DB_USER"],
+        password=current_app.config["DB_PASSWORD"],
+        database=current_app.config["DB_NAME"],
         charset="utf8mb4",
         cursorclass=pymysql.cursors.DictCursor,
-        autocommit=False,
+        connect_timeout=5,
     )
+
+
+def check_connection():
+    """Check whether the database connection works."""
+    connection = get_connection()
+
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT DATABASE() AS db_name, CURRENT_USER() AS db_user")
+            return cursor.fetchone()
+    finally:
+        connection.close()
